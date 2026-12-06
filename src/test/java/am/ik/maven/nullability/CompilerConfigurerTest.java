@@ -253,15 +253,28 @@ class CompilerConfigurerTest {
 	}
 
 	@Test
-	void noTestCompileExecutionWhenCheckingIsMain() throws Exception {
+	void testCompileExecutionMatchesCompileExecutionWhenCheckingIsMain() throws Exception {
 		MavenProject project = projectWithCompilerPlugin();
 		CompilerConfigurer.configure(project, NullabilityConfiguration.defaults());
 
 		Plugin compilerPlugin = findCompilerPlugin(project);
-		boolean hasTestExecution = compilerPlugin.getExecutions()
+		Xpp3Dom compileConfig = executionConfiguration(compilerPlugin, "default-compile");
+		Xpp3Dom testCompileConfig = executionConfiguration(compilerPlugin, "default-testCompile");
+		assertThat(testCompileConfig).isEqualTo(compileConfig);
+		String[] argValues = Arrays.stream(testCompileConfig.getChild("compilerArgs").getChildren("arg"))
+			.map(Xpp3Dom::getValue)
+			.toArray(String[]::new);
+		assertThat(argValues).anyMatch(arg -> arg.contains("-XepExcludedPaths:"));
+		assertThat(argValues).noneMatch(arg -> arg.contains("HandleTestAssertionLibraries"));
+	}
+
+	private static Xpp3Dom executionConfiguration(Plugin plugin, String executionId) {
+		PluginExecution execution = plugin.getExecutions()
 			.stream()
-			.anyMatch(e -> "default-testCompile".equals(e.getId()));
-		assertThat(hasTestExecution).isFalse();
+			.filter(e -> executionId.equals(e.getId()))
+			.findFirst()
+			.orElseThrow();
+		return (Xpp3Dom) execution.getConfiguration();
 	}
 
 	@Test

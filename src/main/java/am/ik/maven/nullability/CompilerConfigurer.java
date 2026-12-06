@@ -82,9 +82,10 @@ public final class CompilerConfigurer {
 		// the changes (MojoExecutionConfigurator reads execution-level config first)
 		configureDefaultCompileExecution(compilerPlugin, config);
 
-		if (config.checking().isTestChecking()) {
-			configureTestCompileExecution(compilerPlugin, config);
-		}
+		// Always configure default-testCompile too. Without it, the compile and
+		// testCompile executions carry different configuration, which makes IDEs such as
+		// IntelliJ IDEA import separate main and test modules.
+		configureTestCompileExecution(compilerPlugin, config);
 	}
 
 	private static void applyBaseConfiguration(Xpp3Dom config, NullabilityConfiguration nullabilityConfig) {
@@ -110,7 +111,9 @@ public final class CompilerConfigurer {
 		Xpp3Dom execConfig = getOrCreateExecutionConfiguration(execution);
 		applyBaseConfiguration(execConfig, config);
 		Xpp3Dom compilerArgs = getOrCreateChild(execConfig, "compilerArgs");
-		addCompilerArgs(compilerArgs, true, config);
+		// Without test checking, the test compilation gets the same arguments as the main
+		// one: the excluded paths keep the test sources out of the check
+		addCompilerArgs(compilerArgs, config.checking().isTestChecking(), config);
 	}
 
 	private static void addCompilerArgs(Xpp3Dom compilerArgs, boolean forTests,
