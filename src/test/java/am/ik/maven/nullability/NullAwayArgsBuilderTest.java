@@ -36,6 +36,7 @@ class NullAwayArgsBuilderTest {
 		assertThat(result).contains("-XepOpt:NullAway:CheckContracts=true");
 		assertThat(result).contains("-XepOpt:NullAway:JSpecifyMode=true");
 		assertThat(result).contains("-XepOpt:NullAway:JSpecifyExperimental=false");
+		assertThat(result).contains("-Xep:JSpecifyUnrecognizedAnnotationLocation:WARN");
 		assertThat(result).contains("-Xep:NullAway:ERROR");
 	}
 
@@ -219,6 +220,25 @@ class NullAwayArgsBuilderTest {
 		String result = NullAwayArgsBuilder.build(false, config);
 		assertThat(result).contains("-Xep:NullAway:OFF");
 		assertThat(result).doesNotContain("-Xep:NullAway:ERROR");
+	}
+
+	@Test
+	void jspecifyUnrecognizedAnnotationLocationSeverityCanBeConfigured() {
+		NullabilityConfiguration config = NullabilityConfiguration.builder()
+			.jspecifyUnrecognizedAnnotationLocationSeverity(Severity.ERROR)
+			.build();
+		String result = NullAwayArgsBuilder.build(false, config);
+		assertThat(result).contains("-Xep:JSpecifyUnrecognizedAnnotationLocation:ERROR");
+		assertThat(result).doesNotContain("-Xep:JSpecifyUnrecognizedAnnotationLocation:WARN");
+	}
+
+	@Test
+	void jspecifyUnrecognizedAnnotationLocationIsOmittedWhenOff() {
+		NullabilityConfiguration config = NullabilityConfiguration.builder()
+			.jspecifyUnrecognizedAnnotationLocationSeverity(Severity.OFF)
+			.build();
+		String result = NullAwayArgsBuilder.build(false, config);
+		assertThat(result).doesNotContain("JSpecifyUnrecognizedAnnotationLocation");
 	}
 
 	@Test
