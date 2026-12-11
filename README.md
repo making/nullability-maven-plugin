@@ -217,11 +217,13 @@ The `checking` and `skip` parameters from the table above also apply to this goa
 </properties>
 ```
 
-### Test checking
+### Test compilation
 
-When `checking` is set to `tests`, the plugin adds a separate configuration for `default-testCompile` with test-specific NullAway options:
+The plugin configures `default-testCompile` as well as `default-compile`.
 
-- `HandleTestAssertionLibraries=true` -- enables `assertThat(x).isNotNull()` as null narrowing
+- When `checking` is `main` (the default), test compilation receives the same arguments as main compilation. Test sources are kept out of the check by the default test source exclusion (`.*/test/java/.*`).
+- When `checking` is `tests`, test compilation additionally gets test-specific NullAway options:
+  - `HandleTestAssertionLibraries=true` -- enables `assertThat(x).isNotNull()` as null narrowing
 
 ### Existing compiler configuration
 
