@@ -89,9 +89,9 @@ public record NullabilityConfiguration(String errorProneVersion, String nullAway
 	public static final String DEFAULT_NULLAWAY_VERSION = DEFAULTS.getProperty("nullaway.version");
 
 	/**
-	 * Default excluded paths pattern (generated sources).
+	 * Default excluded paths pattern (generated main and test sources).
 	 */
-	public static final String DEFAULT_EXCLUDED_PATHS = ".*/target/generated-sources/.*";
+	public static final String DEFAULT_EXCLUDED_PATHS = ".*/target/generated(-test)?-sources/.*";
 
 	/**
 	 * Creates a configuration with default values.

@@ -35,7 +35,7 @@ class NullabilityConfigurationTest {
 		assertThat(config.requireExplicitNullMarking()).isTrue();
 		assertThat(config.customContractAnnotations()).isEmpty();
 		assertThat(config.jspecifyMode()).isTrue();
-		assertThat(config.excludedPaths()).isEqualTo(".*/target/generated-sources/.*");
+		assertThat(config.excludedPaths()).isEqualTo(".*/target/generated(-test)?-sources/.*");
 		assertThat(config.addTypeAnnotationsToSymbol()).isTrue();
 		assertThat(config.nullAwayOptions()).isEmpty();
 	}
