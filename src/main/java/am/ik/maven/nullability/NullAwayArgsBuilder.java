@@ -69,6 +69,11 @@ public final class NullAwayArgsBuilder {
 			options.add("-Xep:RequireExplicitNullMarking:" + config.requireExplicitNullMarkingSeverity().name());
 		}
 
+		if (config.jspecifyUnrecognizedAnnotationLocationSeverity() != Severity.OFF) {
+			options.add("-Xep:JSpecifyUnrecognizedAnnotationLocation:"
+					+ config.jspecifyUnrecognizedAnnotationLocationSeverity().name());
+		}
+
 		String excludedPaths = buildExcludedPaths(forTests, config);
 		if (!excludedPaths.isEmpty()) {
 			options.add("-XepExcludedPaths:" + excludedPaths);

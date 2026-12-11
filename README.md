@@ -121,6 +121,7 @@ All configuration parameters can be set either in the plugin `<configuration>` b
 | `requireExplicitNullMarking` | `nullability.requireExplicitNullMarking` | `true`                           | Enable `RequireExplicitNullMarking` check                              |
 | `customContractAnnotations`  | `nullability.customContractAnnotations`  |                                  | Comma-separated FQCNs of additional contract annotations               |
 | `jspecifyMode`               | `nullability.jspecifyMode`               | `true`                           | Enable NullAway's JSpecify mode (see [Requirements](#requirements))    |
+| `jspecifyUnrecognizedAnnotationLocationSeverity` | `nullability.jspecifyUnrecognizedAnnotationLocationSeverity` | `warn` | Severity for the `JSpecifyUnrecognizedAnnotationLocation` check: `warn`, `error`, or `off`. `off` omits the check and works with NullAway versions older than 0.14.2 |
 | `excludedPaths`              | `nullability.excludedPaths`              | `.*/target/generated(-test)?-sources/.*` | Regex pattern for paths to exclude (matches generated main and test sources) |
 | `nullAwaySeverity`           | `nullability.nullAwaySeverity`           | `error`                          | Severity for the NullAway check: `error`, `warn`, or `off`             |
 | `requireExplicitNullMarkingSeverity` | `nullability.requireExplicitNullMarkingSeverity` | `error`                  | Severity for the `RequireExplicitNullMarking` check: `error`, `warn`, or `off` |

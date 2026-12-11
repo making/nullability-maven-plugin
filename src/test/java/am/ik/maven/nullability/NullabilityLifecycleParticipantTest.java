@@ -36,6 +36,20 @@ class NullabilityLifecycleParticipantTest {
 	}
 
 	@Test
+	void jspecifyUnrecognizedAnnotationLocationSeverityFromConfiguration() throws Exception {
+		Xpp3Dom configuration = new Xpp3Dom("configuration");
+		Xpp3Dom severity = new Xpp3Dom("jspecifyUnrecognizedAnnotationLocationSeverity");
+		severity.setValue("error");
+		configuration.addChild(severity);
+		Plugin plugin = new Plugin();
+		plugin.setConfiguration(configuration);
+
+		NullabilityConfiguration config = this.participant.parseConfiguration(plugin, new MavenProject());
+
+		assertThat(config.jspecifyUnrecognizedAnnotationLocationSeverity()).isEqualTo(Severity.ERROR);
+	}
+
+	@Test
 	void nullAwayOptionsFromConfiguration() throws Exception {
 		Plugin plugin = pluginWithNullAwayOptions(
 				new String[][] { { "KnownInitializers", "com.example.Service.init,com.example.Other.setUp" },
