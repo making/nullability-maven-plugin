@@ -81,6 +81,16 @@ public class ConfigureMojo extends AbstractMojo {
 	private boolean jspecifyMode;
 
 	/**
+	 * Whether to enable NullAway's JSpecify experimental mode. Only effective when
+	 * {@code jspecifyMode} is enabled. Requires a NullAway version that supports the
+	 * {@code JSpecifyExperimental} option.
+	 *
+	 * @since 0.6.0
+	 */
+	@Parameter(property = "nullability.jspecifyExperimental", defaultValue = "false")
+	private boolean jspecifyExperimental;
+
+	/**
 	 * Whether to add the {@code -XDaddTypeAnnotationsToSymbol=true} javac argument when
 	 * NullAway's JSpecify mode is enabled. Required on JDK 17.0.19+ and JDK 21.0.8+
 	 * (OpenJDK-based distributions only) so that NullAway can read type-use annotations
