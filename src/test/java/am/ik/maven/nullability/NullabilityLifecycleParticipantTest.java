@@ -36,17 +36,21 @@ class NullabilityLifecycleParticipantTest {
 	}
 
 	@Test
-	void jspecifyExperimentalFromConfiguration() throws Exception {
+	void jspecifySettingsFromConfiguration() throws Exception {
 		Xpp3Dom configuration = new Xpp3Dom("configuration");
 		Xpp3Dom experimental = new Xpp3Dom("jspecifyExperimental");
 		experimental.setValue("true");
 		configuration.addChild(experimental);
+		Xpp3Dom unrecognizedAnnotationLocation = new Xpp3Dom("jspecifyUnrecognizedAnnotationLocationSeverity");
+		unrecognizedAnnotationLocation.setValue("error");
+		configuration.addChild(unrecognizedAnnotationLocation);
 		Plugin plugin = new Plugin();
 		plugin.setConfiguration(configuration);
 
 		NullabilityConfiguration config = this.participant.parseConfiguration(plugin, new MavenProject());
 
 		assertThat(config.jspecifyExperimental()).isTrue();
+		assertThat(config.jspecifyUnrecognizedAnnotationLocationSeverity()).isEqualTo(Severity.ERROR);
 	}
 
 	@Test

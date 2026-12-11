@@ -91,6 +91,18 @@ public class ConfigureMojo extends AbstractMojo {
 	private boolean jspecifyExperimental;
 
 	/**
+	 * Severity level for the {@code JSpecifyUnrecognizedAnnotationLocation} check.
+	 * Accepted values: {@code warn} (default), {@code error}, {@code off}. When set to
+	 * {@code off}, the check is not passed to the compiler at all, which also keeps the
+	 * build working with a NullAway version older than 0.14.2 that does not provide the
+	 * check.
+	 *
+	 * @since 0.6.0
+	 */
+	@Parameter(property = "nullability.jspecifyUnrecognizedAnnotationLocationSeverity", defaultValue = "warn")
+	private String jspecifyUnrecognizedAnnotationLocationSeverity;
+
+	/**
 	 * Whether to add the {@code -XDaddTypeAnnotationsToSymbol=true} javac argument when
 	 * NullAway's JSpecify mode is enabled. Required on JDK 17.0.19+ and JDK 21.0.8+
 	 * (OpenJDK-based distributions only) so that NullAway can read type-use annotations

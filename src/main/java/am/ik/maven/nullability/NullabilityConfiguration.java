@@ -39,6 +39,8 @@ import java.util.Properties;
  * {@code -XDaddTypeAnnotationsToSymbol=true} javac flag)
  * @param jspecifyExperimental whether to enable NullAway's JSpecify experimental mode
  * (since 0.6.0)
+ * @param jspecifyUnrecognizedAnnotationLocationSeverity severity level for the
+ * {@code JSpecifyUnrecognizedAnnotationLocation} check (since 0.6.0)
  * @param excludedPaths regex pattern for paths to exclude from checking
  * @param nullAwaySeverity severity level for the NullAway check (since 0.4.0)
  * @param requireExplicitNullMarkingSeverity severity level for the
@@ -52,8 +54,8 @@ import java.util.Properties;
  */
 public record NullabilityConfiguration(String errorProneVersion, String nullAwayVersion, Checking checking,
 		boolean requireExplicitNullMarking, String customContractAnnotations, boolean jspecifyMode,
-		boolean jspecifyExperimental, String excludedPaths, Severity nullAwaySeverity,
-		Severity requireExplicitNullMarkingSeverity, boolean addTypeAnnotationsToSymbol,
+		boolean jspecifyExperimental, Severity jspecifyUnrecognizedAnnotationLocationSeverity, String excludedPaths,
+		Severity nullAwaySeverity, Severity requireExplicitNullMarkingSeverity, boolean addTypeAnnotationsToSymbol,
 		Map<String, String> nullAwayOptions) {
 
 	/**
@@ -130,6 +132,8 @@ public record NullabilityConfiguration(String errorProneVersion, String nullAway
 		private boolean jspecifyMode = true;
 
 		private boolean jspecifyExperimental = false;
+
+		private Severity jspecifyUnrecognizedAnnotationLocationSeverity = Severity.WARN;
 
 		private String excludedPaths = DEFAULT_EXCLUDED_PATHS;
 
@@ -216,6 +220,20 @@ public record NullabilityConfiguration(String errorProneVersion, String nullAway
 		}
 
 		/**
+		 * Sets the severity level for the {@code JSpecifyUnrecognizedAnnotationLocation}
+		 * check.
+		 * @param jspecifyUnrecognizedAnnotationLocationSeverity severity level for
+		 * {@code JSpecifyUnrecognizedAnnotationLocation}
+		 * @return this builder
+		 * @since 0.6.0
+		 */
+		public Builder jspecifyUnrecognizedAnnotationLocationSeverity(
+				Severity jspecifyUnrecognizedAnnotationLocationSeverity) {
+			this.jspecifyUnrecognizedAnnotationLocationSeverity = jspecifyUnrecognizedAnnotationLocationSeverity;
+			return this;
+		}
+
+		/**
 		 * Sets the regex pattern for paths to exclude from checking.
 		 * @param excludedPaths regex pattern for paths to exclude
 		 * @return this builder
@@ -292,8 +310,9 @@ public record NullabilityConfiguration(String errorProneVersion, String nullAway
 		public NullabilityConfiguration build() {
 			return new NullabilityConfiguration(this.errorProneVersion, this.nullAwayVersion, this.checking,
 					this.requireExplicitNullMarking, this.customContractAnnotations, this.jspecifyMode,
-					this.jspecifyExperimental, this.excludedPaths, this.nullAwaySeverity,
-					this.requireExplicitNullMarkingSeverity, this.addTypeAnnotationsToSymbol, this.nullAwayOptions);
+					this.jspecifyExperimental, this.jspecifyUnrecognizedAnnotationLocationSeverity, this.excludedPaths,
+					this.nullAwaySeverity, this.requireExplicitNullMarkingSeverity, this.addTypeAnnotationsToSymbol,
+					this.nullAwayOptions);
 		}
 
 	}
