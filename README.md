@@ -315,12 +315,12 @@ If you are using Maven 3.8.x, a minimal declaration in `<pluginManagement>` is s
 </build>
 ```
 
-This plugin itself is compiled for Java 17, but the default dependencies have higher JDK requirements:
+The plugin requires JDK 21+ to run, because its default dependencies have these requirements:
 
-- **ErrorProne 2.43.0+** requires JDK 21+ to run. ErrorProne 2.42.0 was the last version to support JDK 17.
-- **NullAway's JSpecify mode** (`JSpecifyMode=true`, enabled by default) requires JDK 22+, or JDK 17.0.19+ / JDK 21.0.8+ with the additional javac flag `-XDaddTypeAnnotationsToSymbol=true`. The flag is supported by OpenJDK-based distributions (such as Liberica, Temurin, or Zulu); Oracle JDK 17 and 21 do not support this flag. See the [NullAway JSpecify Support](https://github.com/uber/NullAway/wiki/JSpecify-Support#supported-jdk-versions) documentation for details.
+- **ErrorProne 2.43.0+** requires JDK 21+.
+- **NullAway's JSpecify mode** (`JSpecifyMode=true`, enabled by default) requires JDK 22+, or JDK 21.0.8+ with the additional javac flag `-XDaddTypeAnnotationsToSymbol=true`. The flag is supported by OpenJDK-based distributions (such as Liberica, Temurin, or Zulu); Oracle JDK 21 does not support this flag. See the [NullAway JSpecify Support](https://github.com/uber/NullAway/wiki/JSpecify-Support#supported-jdk-versions) documentation for details.
 
-To make JSpecify mode work on JDK 17.0.19+ / 21.0.8+ out of the box, this plugin automatically adds `-XDaddTypeAnnotationsToSymbol=true` to the javac arguments when JSpecify mode is enabled. The flag is a no-op on JDK 22+. If you are running on a JDK that does not support this flag (e.g., Oracle JDK), set `addTypeAnnotationsToSymbol` to `false`:
+To make JSpecify mode work on JDK 21.0.8+ out of the box, this plugin automatically adds `-XDaddTypeAnnotationsToSymbol=true` to the javac arguments when JSpecify mode is enabled. The flag is a no-op on JDK 22+. If you are running on a JDK that does not support this flag (e.g., Oracle JDK), set `addTypeAnnotationsToSymbol` to `false`:
 
 ```xml
 <configuration>
@@ -328,70 +328,7 @@ To make JSpecify mode work on JDK 17.0.19+ / 21.0.8+ out of the box, this plugin
 </configuration>
 ```
 
-These are constraints imposed by ErrorProne and NullAway, not by this plugin. You can use `--release 17` (or lower) to target older Java versions while building with a higher JDK.
-
-The following table summarizes the minimum JDK version required to **run the build** for each configuration combination:
-
-| ErrorProne version | JSpecifyMode     | Minimum JDK                                  |
-|--------------------|------------------|----------------------------------------------|
-| 2.43.0+ (default)  | `true` (default) | **JDK 21.0.8+ (OpenJDK)** or JDK 22+         |
-| 2.42.0             | `true` (default) | **JDK 17.0.19+ (OpenJDK)** or JDK 22+        |
-| 2.43.0+ (default)  | `false`          | JDK 21+                                      |
-| 2.42.0             | `false`          | JDK 17+                                      |
-
-To use ErrorProne 2.42.0 (so the build runs on JDK 17.0.19+) while keeping JSpecify mode enabled:
-
-```xml
-<plugin>
-    <groupId>am.ik.maven</groupId>
-    <artifactId>nullability-maven-plugin</artifactId>
-    <version>0.5.5</version>
-    <extensions>true</extensions>
-    <configuration>
-        <errorProneVersion>2.42.0</errorProneVersion>
-    </configuration>
-    <executions>
-        <execution>
-            <goals>
-                <goal>configure</goal>
-            </goals>
-        </execution>
-    </executions>
-</plugin>
-```
-
-Or, to disable JSpecify mode entirely (loses some advanced checking capabilities):
-
-```xml
-<plugin>
-    <groupId>am.ik.maven</groupId>
-    <artifactId>nullability-maven-plugin</artifactId>
-    <version>0.5.5</version>
-    <extensions>true</extensions>
-    <configuration>
-        <errorProneVersion>2.42.0</errorProneVersion>
-        <jspecifyMode>false</jspecifyMode>
-    </configuration>
-    <executions>
-        <execution>
-            <goals>
-                <goal>configure</goal>
-            </goals>
-        </execution>
-    </executions>
-</plugin>
-```
-
-Or equivalently, using Maven properties:
-
-```xml
-<properties>
-    <nullability.errorProneVersion>2.42.0</nullability.errorProneVersion>
-    <nullability.jspecifyMode>false</nullability.jspecifyMode>
-</properties>
-```
-
-Note that disabling JSpecify mode loses some of NullAway's advanced nullability checking capabilities. See the [NullAway JSpecify Support](https://github.com/uber/NullAway/wiki/JSpecify-Support) documentation for details on what JSpecify mode provides.
+These are constraints imposed by ErrorProne and NullAway, not by this plugin. You can use `--release 17` (or lower) to target older Java versions while building with JDK 21+.
 
 ## Known Limitations
 
