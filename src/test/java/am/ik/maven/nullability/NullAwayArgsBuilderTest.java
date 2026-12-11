@@ -18,6 +18,7 @@ package am.ik.maven.nullability;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 
@@ -85,22 +86,26 @@ class NullAwayArgsBuilderTest {
 	void mainModeIncludesExcludedPathsInXpluginArg() {
 		NullabilityConfiguration config = NullabilityConfiguration.defaults();
 		String result = NullAwayArgsBuilder.build(false, config);
-		assertThat(result).contains("-XepExcludedPaths:(.*/test/java/.*|.*/target/generated-sources/.*)");
+		assertThat(result).contains("-XepExcludedPaths:(.*/test/java/.*|.*/target/generated(-test)?-sources/.*)");
 	}
 
 	@Test
 	void testsModeExcludesTestPathsFromExcludedPaths() {
 		NullabilityConfiguration config = NullabilityConfiguration.defaults();
 		String result = NullAwayArgsBuilder.build(true, config);
-		assertThat(result).contains("-XepExcludedPaths:(.*/target/generated-sources/.*)");
+		assertThat(result).contains("-XepExcludedPaths:(.*/target/generated(-test)?-sources/.*)");
 		assertThat(result).doesNotContain(".*/test/java/.*");
 	}
 
 	@Test
-	void buildExcludedPathsForMainModeIncludesTestPaths() {
+	void buildExcludedPathsForMainModeIncludesTestPathsAndGeneratedSources() {
 		NullabilityConfiguration config = NullabilityConfiguration.defaults();
 		String result = NullAwayArgsBuilder.buildExcludedPaths(false, config);
-		assertThat(result).isEqualTo("(.*/test/java/.*|.*/target/generated-sources/.*)");
+		assertThat(result).isEqualTo("(.*/test/java/.*|.*/target/generated(-test)?-sources/.*)");
+		Pattern pattern = Pattern.compile(result);
+		assertThat(pattern.matcher("/project/target/generated-sources/annotations/Main.java").matches()).isTrue();
+		assertThat(pattern.matcher("/project/target/generated-test-sources/annotations/MainTest.java").matches())
+			.isTrue();
 	}
 
 	@Test

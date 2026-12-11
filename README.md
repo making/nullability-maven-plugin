@@ -121,7 +121,7 @@ All configuration parameters can be set either in the plugin `<configuration>` b
 | `requireExplicitNullMarking` | `nullability.requireExplicitNullMarking` | `true`                           | Enable `RequireExplicitNullMarking` check                              |
 | `customContractAnnotations`  | `nullability.customContractAnnotations`  |                                  | Comma-separated FQCNs of additional contract annotations               |
 | `jspecifyMode`               | `nullability.jspecifyMode`               | `true`                           | Enable NullAway's JSpecify mode (see [Requirements](#requirements))    |
-| `excludedPaths`              | `nullability.excludedPaths`              | `.*/target/generated-sources/.*` | Regex pattern for paths to exclude                                     |
+| `excludedPaths`              | `nullability.excludedPaths`              | `.*/target/generated(-test)?-sources/.*` | Regex pattern for paths to exclude (matches generated main and test sources) |
 | `nullAwaySeverity`           | `nullability.nullAwaySeverity`           | `error`                          | Severity for the NullAway check: `error`, `warn`, or `off`             |
 | `requireExplicitNullMarkingSeverity` | `nullability.requireExplicitNullMarkingSeverity` | `error`                  | Severity for the `RequireExplicitNullMarking` check: `error`, `warn`, or `off` |
 | `addTypeAnnotationsToSymbol` | `nullability.addTypeAnnotationsToSymbol` | `true`                           | Add `-XDaddTypeAnnotationsToSymbol=true` to javac when JSpecify mode is on. Set to `false` if your JDK does not support this flag (e.g., Oracle JDK) |
@@ -224,6 +224,8 @@ The plugin configures `default-testCompile` as well as `default-compile`.
 - When `checking` is `main` (the default), test compilation receives the same arguments as main compilation. Test sources are kept out of the check by the default test source exclusion (`.*/test/java/.*`).
 - When `checking` is `tests`, test compilation additionally gets test-specific NullAway options:
   - `HandleTestAssertionLibraries=true` -- enables `assertThat(x).isNotNull()` as null narrowing
+
+The default exclusions keep test sources in the standard `src/test/java` layout out of the check. If you use a non-standard test source directory, such as a custom `<testSourceDirectory>` or an extra directory added by `build-helper-maven-plugin`, add its path to `excludedPaths` so that `checking=main` does not check it.
 
 ### Existing compiler configuration
 
