@@ -91,6 +91,7 @@ public final class NullAwayArgsBuilder {
 		options.put("CheckContracts", "true");
 		if (config.jspecifyMode()) {
 			options.put("JSpecifyMode", "true");
+			options.put("JSpecifyExperimental", Boolean.toString(config.jspecifyExperimental()));
 		}
 
 		if (config.customContractAnnotations() != null && !config.customContractAnnotations().isEmpty()) {

@@ -117,6 +117,8 @@ public class NullabilityLifecycleParticipant extends AbstractMavenLifecycleParti
 					resolveProperty(project, "nullability.customContractAnnotations", "")))
 			.jspecifyMode(getBooleanValue(config, "jspecifyMode",
 					resolveProperty(project, "nullability.jspecifyMode", "true")))
+			.jspecifyExperimental(getBooleanValue(config, "jspecifyExperimental",
+					resolveProperty(project, "nullability.jspecifyExperimental", "false")))
 			.excludedPaths(getStringValue(config, "excludedPaths",
 					resolveProperty(project, "nullability.excludedPaths",
 							NullabilityConfiguration.DEFAULT_EXCLUDED_PATHS)))
