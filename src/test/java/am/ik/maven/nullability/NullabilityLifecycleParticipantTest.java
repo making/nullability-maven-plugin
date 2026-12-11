@@ -36,6 +36,20 @@ class NullabilityLifecycleParticipantTest {
 	}
 
 	@Test
+	void jspecifyExperimentalFromConfiguration() throws Exception {
+		Xpp3Dom configuration = new Xpp3Dom("configuration");
+		Xpp3Dom experimental = new Xpp3Dom("jspecifyExperimental");
+		experimental.setValue("true");
+		configuration.addChild(experimental);
+		Plugin plugin = new Plugin();
+		plugin.setConfiguration(configuration);
+
+		NullabilityConfiguration config = this.participant.parseConfiguration(plugin, new MavenProject());
+
+		assertThat(config.jspecifyExperimental()).isTrue();
+	}
+
+	@Test
 	void nullAwayOptionsFromConfiguration() throws Exception {
 		Plugin plugin = pluginWithNullAwayOptions(
 				new String[][] { { "KnownInitializers", "com.example.Service.init,com.example.Other.setUp" },

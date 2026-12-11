@@ -35,6 +35,7 @@ class NullAwayArgsBuilderTest {
 		assertThat(result).contains("-XepOpt:NullAway:OnlyNullMarked=true");
 		assertThat(result).contains("-XepOpt:NullAway:CheckContracts=true");
 		assertThat(result).contains("-XepOpt:NullAway:JSpecifyMode=true");
+		assertThat(result).contains("-XepOpt:NullAway:JSpecifyExperimental=false");
 		assertThat(result).contains("-Xep:NullAway:ERROR");
 	}
 
@@ -123,10 +124,21 @@ class NullAwayArgsBuilderTest {
 	}
 
 	@Test
+	void jspecifyExperimentalEnabled() {
+		NullabilityConfiguration config = NullabilityConfiguration.builder().jspecifyExperimental(true).build();
+		String result = NullAwayArgsBuilder.build(false, config);
+		assertThat(result).contains("-XepOpt:NullAway:JSpecifyExperimental=true");
+	}
+
+	@Test
 	void jspecifyModeDisabledExcludesJSpecifyOption() {
-		NullabilityConfiguration config = NullabilityConfiguration.builder().jspecifyMode(false).build();
+		NullabilityConfiguration config = NullabilityConfiguration.builder()
+			.jspecifyMode(false)
+			.jspecifyExperimental(true)
+			.build();
 		String result = NullAwayArgsBuilder.build(false, config);
 		assertThat(result).doesNotContain("JSpecifyMode");
+		assertThat(result).doesNotContain("JSpecifyExperimental");
 	}
 
 	@Test
