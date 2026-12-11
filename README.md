@@ -20,7 +20,7 @@ Add the plugin to your `pom.xml`. If you are using Maven 3.8.x, you must also de
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-compiler-plugin</artifactId>
-    <version>3.15.0</version>
+    <version>3.16.0</version>
 </plugin>
 <plugin>
     <groupId>am.ik.maven</groupId>
@@ -241,7 +241,7 @@ For example, if you have MapStruct and a custom compiler argument:
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-compiler-plugin</artifactId>
-    <version>3.15.0</version>
+    <version>3.16.0</version>
     <configuration>
         <parameters>true</parameters>
         <annotationProcessorPaths>
@@ -268,7 +268,7 @@ If you already have ErrorProne configured with your own checks (e.g., `-Xplugin:
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-compiler-plugin</artifactId>
-    <version>3.15.0</version>
+    <version>3.16.0</version>
     <configuration>
         <annotationProcessorPaths>
             <path>
@@ -308,7 +308,7 @@ If you are using Maven 3.8.x, a minimal declaration in `<pluginManagement>` is s
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.15.0</version>
+                <version>3.16.0</version>
             </plugin>
         </plugins>
     </pluginManagement>
