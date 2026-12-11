@@ -119,6 +119,10 @@ public class NullabilityLifecycleParticipant extends AbstractMavenLifecycleParti
 					resolveProperty(project, "nullability.jspecifyMode", "true")))
 			.jspecifyExperimental(getBooleanValue(config, "jspecifyExperimental",
 					resolveProperty(project, "nullability.jspecifyExperimental", "false")))
+			.jspecifyUnrecognizedAnnotationLocationSeverity(Severity
+				.valueOf(getStringValue(config, "jspecifyUnrecognizedAnnotationLocationSeverity",
+						resolveProperty(project, "nullability.jspecifyUnrecognizedAnnotationLocationSeverity", "warn"))
+					.toUpperCase(Locale.ROOT)))
 			.excludedPaths(getStringValue(config, "excludedPaths",
 					resolveProperty(project, "nullability.excludedPaths",
 							NullabilityConfiguration.DEFAULT_EXCLUDED_PATHS)))

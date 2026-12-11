@@ -36,6 +36,7 @@ class NullabilityConfigurationTest {
 		assertThat(config.customContractAnnotations()).isEmpty();
 		assertThat(config.jspecifyMode()).isTrue();
 		assertThat(config.jspecifyExperimental()).isFalse();
+		assertThat(config.jspecifyUnrecognizedAnnotationLocationSeverity()).isEqualTo(Severity.WARN);
 		assertThat(config.excludedPaths()).isEqualTo(".*/target/generated(-test)?-sources/.*");
 		assertThat(config.addTypeAnnotationsToSymbol()).isTrue();
 		assertThat(config.nullAwayOptions()).isEmpty();
@@ -51,6 +52,7 @@ class NullabilityConfigurationTest {
 			.customContractAnnotations("com.example.MyContract")
 			.jspecifyMode(false)
 			.jspecifyExperimental(true)
+			.jspecifyUnrecognizedAnnotationLocationSeverity(Severity.ERROR)
 			.excludedPaths(".*/generated/.*")
 			.addTypeAnnotationsToSymbol(false)
 			.build();
@@ -61,6 +63,7 @@ class NullabilityConfigurationTest {
 		assertThat(config.customContractAnnotations()).isEqualTo("com.example.MyContract");
 		assertThat(config.jspecifyMode()).isFalse();
 		assertThat(config.jspecifyExperimental()).isTrue();
+		assertThat(config.jspecifyUnrecognizedAnnotationLocationSeverity()).isEqualTo(Severity.ERROR);
 		assertThat(config.excludedPaths()).isEqualTo(".*/generated/.*");
 		assertThat(config.addTypeAnnotationsToSymbol()).isFalse();
 	}
