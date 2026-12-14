@@ -162,6 +162,11 @@
 				<configuration>
 					<cloneProjectsTo>${project.build.directory}/it</cloneProjectsTo>
 					<settingsFile>src/it/settings.xml</settingsFile>
+					<!-- Merge the invoking build's settings (mirrors and servers) into the
+					     settings passed to the integration test builds. Without this, the
+					     child builds ignore the user settings and bypass a configured
+					     Maven Central mirror such as Kagami. -->
+					<mergeUserSettings>true</mergeUserSettings>
 					<localRepositoryPath>${project.build.directory}/local-repo</localRepositoryPath>
 					<streamLogsOnFailures>true</streamLogsOnFailures>
 					<goals>
