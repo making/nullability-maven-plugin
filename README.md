@@ -25,7 +25,7 @@ Add the plugin to your `pom.xml`. If you are using Maven 3.8.x, you must also de
 <plugin>
     <groupId>am.ik.maven</groupId>
     <artifactId>nullability-maven-plugin</artifactId>
-    <version>0.5.5</version>
+    <version>0.6.0</version>
     <extensions>true</extensions>
     <executions>
         <execution>
@@ -78,7 +78,7 @@ By placing `@NullMarked` in a `package-info.java` file, the annotation applies t
 <plugin>
     <groupId>am.ik.maven</groupId>
     <artifactId>nullability-maven-plugin</artifactId>
-    <version>0.5.5</version>
+    <version>0.6.0</version>
     <extensions>true</extensions>
     <executions>
         <execution>
@@ -143,7 +143,7 @@ NullAway has many [options](https://github.com/uber/NullAway/wiki/Configuration)
 <plugin>
     <groupId>am.ik.maven</groupId>
     <artifactId>nullability-maven-plugin</artifactId>
-    <version>0.5.5</version>
+    <version>0.6.0</version>
     <extensions>true</extensions>
     <configuration>
         <nullAwayOptions>
@@ -194,7 +194,7 @@ The `checking` and `skip` parameters from the table above also apply to this goa
 <plugin>
     <groupId>am.ik.maven</groupId>
     <artifactId>nullability-maven-plugin</artifactId>
-    <version>0.5.5</version>
+    <version>0.6.0</version>
     <extensions>true</extensions>
     <configuration>
         <requireExplicitNullMarking>false</requireExplicitNullMarking>
