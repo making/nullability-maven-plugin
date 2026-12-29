@@ -55,6 +55,9 @@ jobs:
            Open the pull request with:
              gh pr create --base develop --title "Update dependencies" --body "..."
            The body must list the updated dependencies and the test result.
+           After creating it, close any other open pull request titled
+           "Update dependencies" (from an earlier run) with a comment that it is
+           superseded by the new pull request, so that only the new one remains.
       allowed_tools: "Read,Write,Edit,Glob,Grep,TodoWrite,WebFetch,Bash(git:*),Bash(gh:*),Bash(./mvnw:*),Bash(mvn:*),Bash(java:*),Bash(jar:*),Bash(unzip:*),Bash(curl:*),Bash(ls:*),Bash(cat:*),Bash(find:*),Bash(grep:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(diff:*)"
       timeout_minutes: 60
     secrets:
